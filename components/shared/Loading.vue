@@ -2,7 +2,7 @@
   <div class="flex min-h-screen w-full items-center justify-center">
     <div class="flex flex-col items-center space-y-4">
       <div
-        class="animate-spin rounded-full border-4 border-primary border-t-gray-300"
+        class="spinner"
         :class="[sizeClass]"
       />
       <p v-if="text" class="text-sm text-gray-600">{{ text }}</p>
@@ -35,3 +35,21 @@
     }
   });
 </script>
+
+<style scoped>
+.spinner {
+  border: 4px solid #3b82f6; 
+  border-top: 4px solid #d1d5db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>
