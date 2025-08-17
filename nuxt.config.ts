@@ -1,12 +1,10 @@
-import tailwindcss from "@tailwindcss/vite";
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ["~/public/style.css"],
+  css: ['~/public/style.css'],
   vite: {
-    plugins: [
-      tailwindcss()
-    ]
-  }
-})
+    plugins: [tailwindcss()],
+  },
+});
