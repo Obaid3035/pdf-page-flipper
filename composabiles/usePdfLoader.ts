@@ -42,7 +42,6 @@ export interface UsePdfLoaderOptions {
 
             const loadingTask = pdfjsLib.getDocument(pdfUrl)
             const pdfDocument = await loadingTask.promise
-            console.log("Pages", pdfDocument.numPages)
             state.value.totalPages = pdfDocument.numPages
 
             await convertPdfToImages(pdfDocument)
@@ -77,7 +76,7 @@ export interface UsePdfLoaderOptions {
 
             await page.render(renderContext).promise;
 
-            const imageData = canvas.toDataURL('image/png', 0.95);
+            const imageData = canvas.toDataURL('image/webp', 0.95);
             images.push(imageData);
             
         }

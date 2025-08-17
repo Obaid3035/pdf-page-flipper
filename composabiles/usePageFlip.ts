@@ -18,7 +18,7 @@ export function usePageFlip(containerRef: Ref<HTMLElement | undefined>, pdfState
     const isInitialized = ref(false)
 
   const defaultOptions: PageFlipOptions = {
-    width: (window && 'innerWidth' in window && window.innerWidth <= 430)  ? 450 : 600,
+    width: (window && 'innerWidth' in window && window.innerWidth <= 430)  ? 400 : 600,
     height: 800,
     flippingTime: 400,
     showCover: true,
