@@ -30,6 +30,7 @@
 <script setup lang="ts">
 import { usePdfLoader } from '~/composabiles/usePdfLoader';
 import { usePageFlip } from '~/composabiles/usePageFlip';
+import { useKeyboardNavigation } from '~/composabiles/useKeyboardNavigation';
 
 const pdfUrl = '/sample.pdf';
 const pdfViewerRef = ref()
@@ -71,4 +72,26 @@ const handleNextPage = () => {
 const handleJumpToPage = (page: number) => {
   flipToPage(page)
 }
+
+const handleFirstPage = () => {
+  flipToPage(1)
+}
+
+const handleLastPage = () => {
+  flipToPage(state.value.totalPages)
+}
+
+const isKeyboardEnabled = computed(() => 
+  !state.value.isLoading && !state.value.isConverting && !state.value.error
+)
+
+useKeyboardNavigation({
+  onNext: handleNextPage,
+  onPrevious: handlePreviousPage,
+  onFirstPage: handleFirstPage,
+  onLastPage: handleLastPage,
+  canGoNext: canGoNext,
+  canGoPrev: canGoPrev,
+  enabled: isKeyboardEnabled
+})
 </script>
