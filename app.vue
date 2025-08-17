@@ -67,8 +67,23 @@
 </template>
 
 <script setup>
+const pdfUrl = '/sample.pdf';
+const autoLoad = true;
+
+const pageFlipContainer = ref<HTMLDivElement>();
+const jumpToPage = ref<number>();
+
 const currentPage = ref(1);
-const totalPages = ref(10);
+const totalPages = ref(0);
+const isLoading = ref(false);
+const isConverting = ref(false);
+const error = ref<string | null>(null);
+const pageFlip = ref<PageFlip>();
+const pageImages = ref<string[]>([]);
+
+const canGoNext = computed(() => currentPage.value <totalPages.value);
+const canGoPrev = computed(() => currentPage.value > 1);
+
 const zoomLevel = ref(100);
 
 const nextPage = () => {
