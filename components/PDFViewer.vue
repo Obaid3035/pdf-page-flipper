@@ -1,9 +1,9 @@
 <template>
-  <div class="bg-secondary rounded-xl shadow-sm border border-border overflow-hidden">
+  <div >
     <div
-      class="aspect-square bg-black flex flex-col items-center justify-center "
+      class="flex flex-col items-center justify-center overflow-scroll "
     >
-      <div ref="pageFlipContainer" />
+      <div ref="pageFlipContainer" class="w-full h-full flex items-center justify-center p-32"></div>
     </div>
 
     <div class="bg-secondary border-t border-border px-4 sm:px-6 py-3 sm:py-4">

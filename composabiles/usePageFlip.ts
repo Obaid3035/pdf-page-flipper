@@ -18,14 +18,14 @@ export function usePageFlip(containerRef: Ref<HTMLElement | undefined>, pdfState
     const isInitialized = ref(false)
 
   const defaultOptions: PageFlipOptions = {
-    width: 600,
+    width: (window && 'innerWidth' in window && window.innerWidth <= 430)  ? 450 : 600,
     height: 800,
     flippingTime: 400,
     showCover: true,
     pageMode: 'double',
     useMouseEvents: true,
     swipeDistance: 30,
-    showPageCorners: true
+    showPageCorners: true,
   }
 
   const initializePageFlip = async (container: HTMLElement, images: string[], options: PageFlipOptions = {}) => {
