@@ -40,3 +40,7 @@ body {
   background-color: rgb(var(--color-background));
   color: rgb(var(--color-foreground));
 }
+
+button {
+  @apply cursor-pointer;
+}
