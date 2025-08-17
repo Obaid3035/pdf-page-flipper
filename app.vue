@@ -1,7 +1,12 @@
 <template>
   <Loading v-if="state.isLoading || state.isConverting" text="Loading PDF..." size="lg" />
+  <Error 
+      v-if="state.error"
+      :error="state.error"
+      @retry="retryLoad"
+    />
 
-  <div v-if="!state.isLoading && !state.isConverting" class="min-h-screen bg-background flex flex-col">
+  <div v-if="!state.isLoading && !state.isConverting && !state.error" class="min-h-screen bg-background flex flex-col">
     <Header :current-page="state.currentPage" :total-pages="state.totalPages" />
 
     <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-6 sm:py-12">
@@ -45,14 +50,12 @@ onMounted( async() => {
   }
 });
 
-// Get the pageFlipContainer from the PDFViewer component
 const pageFlipContainer = computed(() => pdfViewerRef.value?.pageFlipContainer)
 
 const { flipNext, flipPrev, flipToPage } = usePageFlip(
   pageFlipContainer,
   state,
   (page: number) => {
-    // Update the state when page-flip library changes pages
     state.value.currentPage = page;
   }
 )
